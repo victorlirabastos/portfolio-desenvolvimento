@@ -1,10 +1,9 @@
 
 -- ============================================================
--- TRABALHO AV2 - JUNÇÃO
--- QUESTÕES 1 A 8
+-- JUNÇÃO
 -- ============================================================
 
--- Seleciona o banco de dados utilizado no trabalho.
+-- Seleciona o banco de dados da demonstração.
 USE bd_vendas;
 
 

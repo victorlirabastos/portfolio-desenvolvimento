@@ -1,10 +1,9 @@
 -- ============================================================
--- TRABALHO AV2 - DML BÁSICO
--- QUESTÕES 1 A 8
+-- DML BÁSICO
 -- ============================================================
 
 
--- Seleciona o banco de dados utilizado no trabalho.
+-- Seleciona o banco de dados da demonstração.
 USE bd_vendas;
 
 

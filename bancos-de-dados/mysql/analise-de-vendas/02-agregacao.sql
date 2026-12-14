@@ -1,10 +1,9 @@
 -- ============================================================
--- TRABALHO AV2 - AGREGAÇÃO
--- QUESTÕES 1 A 5
+-- AGREGAÇÃO
 -- ============================================================
 
 
--- Seleciona o banco de dados utilizado no trabalho.
+-- Seleciona o banco de dados da demonstração.
 USE bd_vendas;
 
 

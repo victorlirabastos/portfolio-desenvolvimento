@@ -1,11 +1,13 @@
-# Portfólio acadêmico 2026.2
+# Portfólio de desenvolvimento
 
-Projetos e exercícios de Ciência da Computação, organizados por disciplina.
+Projetos e exemplos de implementação organizados por tecnologia. Cada seção reúne o código e as instruções para explorar o material.
 
-| Disciplina | Trabalhos e status |
+| Área | Projetos |
 | --- | --- |
-| Resolução de Problemas com Grafos | [RPG](https://github.com/victorlirabastos/RPG). T1 em Java e T2 em Python implementados. T3 em Python implementado e validado localmente, com evidência de submissão pendente. |
-| Programação Funcional | [Elixir](https://github.com/victorlirabastos/Elixir). Lista AV2 com oito soluções. A agenda de contatos é um protótipo incompleto. |
-| [Ambiente de Dados](ambiente-de-dados/README.md) | Exercícios, trabalhos e respostas parciais da prova AV2 executados no MySQL 8.0.46. |
-| [Métodos Quantitativos em Computação](metodos-quantitativos/README.md) | Exercícios em Python e trabalhos AV1 e AV3 em notebooks. |
-| Experiência Empreendedora | Relatórios e apresentações identificados. Sem código-fonte localizado. |
+| [Bancos de dados · MySQL](bancos-de-dados/mysql/) | Modelagem relacional, integridade referencial, operações DML e análise de vendas. |
+| [Ciência de dados · Python](ciencia-de-dados/python/) | Notebooks de análise exploratória, probabilidade, amostragem e visualização. |
+| [Programação funcional · Elixir][elixir] | Agenda de contatos e exemplos de manipulação de coleções e funções. |
+| [Algoritmos · Java e Python][grafos] | Busca em largura, conectividade forte e árvore geradora mínima. |
+
+[elixir]: https://github.com/victorlirabastos/Elixir
+[grafos]: https://github.com/victorlirabastos/RPG

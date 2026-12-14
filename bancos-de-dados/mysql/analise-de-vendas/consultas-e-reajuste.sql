@@ -1,16 +1,14 @@
-# Soluções registradas na prova de AV2
+# Reajuste de preços e consultas de vendas
 
 USE bd_vendas;
 
 
-# Questao 01
 
 UPDATE produto
 
 SET Preco = Preco * 1.10;
 
 
-# Questao 2 - OK
 
 SELECT
     s.idstatus AS IDStatus,
@@ -28,7 +26,6 @@ GROUP BY s.idstatus, s.Descricao
 ORDER BY TotalPedidos DESC;
 
 
-# Questao 3 - OK
 
 SELECT
     c.Nome AS Cliente,
@@ -49,10 +46,7 @@ INNER JOIN produto AS pr
 ORDER BY c.Nome, pr.Nome;
 
 
-# Questao 4
 
-
-# Questao 5 - OK
 
 SELECT DISTINCT
     c.idcliente AS IDCliente,
