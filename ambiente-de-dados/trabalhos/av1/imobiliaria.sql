@@ -154,23 +154,24 @@ CREATE TABLE comissao (
 
 
 
-# Testes
+# Teste de integridade com cadastro válido.
 
-# Inserir telefone para cliente não existente
-INSERT INTO telefone_cliente (id_cliente, telefone)
-VALUES (999, '00000000000');
-
-# Cadastrando cliente
 INSERT INTO cliente (nome, data_nascimento)
 VALUES ('Pessoa Teste', '2000-05-20');
 
-# Novo cliente
-SELECT * FROM cliente;
+SET @cliente_teste_id = LAST_INSERT_ID();
 
-# Inserindo telefone para o cliente com id_cliente(1)
 INSERT INTO telefone_cliente (id_cliente, telefone)
-VALUES (1, '00000000000');
+VALUES (@cliente_teste_id, '00000000000');
 
-# Tentando duplicar telefone já inserido
-INSERT INTO telefone_cliente (id_cliente, telefone)
-VALUES (1, '00000000000');
+SELECT c.id_cliente, c.nome, t.telefone
+FROM cliente AS c
+JOIN telefone_cliente AS t ON t.id_cliente = c.id_cliente
+WHERE c.id_cliente = @cliente_teste_id;
+
+# Testes negativos opcionais. Execute separadamente na mesma sessão.
+# Cliente inexistente em uma base limpa: erro 1452 (chave estrangeira).
+# INSERT INTO telefone_cliente (id_cliente, telefone) VALUES (999, '00000000000');
+
+# Telefone já cadastrado para o mesmo cliente: erro 1062 (chave duplicada).
+# INSERT INTO telefone_cliente (id_cliente, telefone) VALUES (@cliente_teste_id, '00000000000');

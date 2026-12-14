@@ -78,14 +78,14 @@ INNER JOIN produto AS pr
     -- Relaciona o item ao produto.
     ON pp.produto_idproduto = pr.idproduto
 
--- Mantém apenas itens com o maior preço do próprio pedido.
-WHERE pp.PrecoUnitario = (
-    -- Encontra o maior preço unitário do pedido atual.
-    SELECT MAX(pp2.PrecoUnitario)
-    FROM pedido_has_produto AS pp2
-    -- Compara os itens do mesmo pedido.
-    WHERE pp2.pedido_idpedido = pp.pedido_idpedido
-)
+-- Calcula o maior preço uma vez por pedido e mantém todos os itens empatados.
+INNER JOIN (
+    SELECT pedido_idpedido, MAX(PrecoUnitario) AS MaiorPreco
+    FROM pedido_has_produto
+    GROUP BY pedido_idpedido
+) AS maiores_precos
+    ON maiores_precos.pedido_idpedido = pp.pedido_idpedido
+   AND maiores_precos.MaiorPreco = pp.PrecoUnitario
 
 -- Organiza pelo identificador do pedido.
 ORDER BY pp.pedido_idpedido;
